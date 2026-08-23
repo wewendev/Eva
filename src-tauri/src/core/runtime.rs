@@ -1,40 +1,37 @@
-//! EVA Runtime
-//!
-//! Núcleo responsable del ciclo de vida de EVA.
+//! Ciclo de vida principal de EVA.
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RuntimeState {
+    Created,
+    Starting,
+    Running,
+}
 
 pub struct EvaRuntime {
-    running: bool,
+    state: RuntimeState,
 }
 
 impl EvaRuntime {
     pub fn new() -> Self {
         Self {
-            running: false,
+            state: RuntimeState::Created,
         }
     }
 
     pub fn start(&mut self) {
-        if self.running {
+        if self.state == RuntimeState::Running {
             return;
         }
 
-        self.running = true;
+        self.state = RuntimeState::Starting;
+        println!("[EVA][CORE] Iniciando runtime...");
 
-        println!("[EVA] Runtime iniciado.");
-    }
-
-    pub fn stop(&mut self) {
-        if !self.running {
-            return;
-        }
-
-        self.running = false;
-
-        println!("[EVA] Runtime detenido.");
+        self.state = RuntimeState::Running;
+        println!("[EVA][CORE] Runtime activo.");
     }
 
     pub fn is_running(&self) -> bool {
-        self.running
+        self.state == RuntimeState::Running
     }
 }
 
