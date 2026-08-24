@@ -24,14 +24,12 @@ impl EvaRuntime {
         }
 
         self.state = RuntimeState::Starting;
+
         println!("[EVA][CORE] Iniciando runtime...");
 
         self.state = RuntimeState::Running;
-        println!("[EVA][CORE] Runtime activo.");
-    }
 
-    pub fn is_running(&self) -> bool {
-        self.state == RuntimeState::Running
+        println!("[EVA][CORE] Runtime activo.");
     }
 }
 

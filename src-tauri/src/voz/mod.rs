@@ -1,27 +1,13 @@
 //! Sistema de voz de EVA.
-//!
-//! Más adelante aquí estarán:
-//! - Wake word
-//! - Speech-to-Text
-//! - Procesamiento de voz
-//! - Integración con micrófonos
 
-#[derive(Debug, Default)]
-pub struct VoiceModule {
-    initialized: bool,
-}
+mod piper;
+mod wake_word;
+mod whisper;
 
-impl VoiceModule {
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    pub fn initialize(&mut self) {
-        if self.initialized {
-            return;
-        }
-
-        self.initialized = true;
-        println!("[EVA][VOZ] Módulo iniciado.");
-    }
-}
+pub use piper::PiperVoice;
+pub use wake_word::WakeWordDetector;
+pub use whisper::{
+    VoiceEvent,
+    WhisperRecognizer,
+    WhisperSession,
+};

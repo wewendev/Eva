@@ -1,5 +1,4 @@
-// EVA — Entry Point
-// El núcleo real de EVA vivirá en Rust.
-// Este archivo mantiene el frontend mínimo para Tauri.
+// EVA no utiliza una interfaz gráfica.
+// El proceso principal vive en Rust/Tauri.
 
-console.log("EVA: sistema iniciado");
+console.log("EVA iniciando...");
